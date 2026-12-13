@@ -1,0 +1,75 @@
+<%
+  const statusClass = {
+    SCHEDULED: 'badge-scheduled',
+    COMPLETED: 'badge-completed',
+    CANCELLED: 'badge-cancelled',
+    NO_SHOW:   'badge-no_show'
+  };
+  const cls = statusClass[appointment.status] || '';
+  const apptDate = new Date(appointment.appointment_date).toLocaleDateString('en-IN', { day:'2-digit', month:'long', year:'numeric' });
+
+  const statusOptions = ['SCHEDULED','COMPLETED','CANCELLED','NO_SHOW'].map(s =>
+    `<option value="${s}" ${appointment.status === s ? 'selected' : ''}>${s}</option>`
+  ).join('');
+
+  const body = `
+    <div class="page-header">
+      <div>
+        <h2>Appointment Detail</h2>
+        <div class="page-header__sub">Full consultation record</div>
+      </div>
+      <a href="/appointments" class="btn btn-outline">← Back to List</a>
+    </div>
+
+    <div class="card">
+      <div class="detail-grid">
+        <div class="detail-item">
+          <div class="detail-item__label">Patient</div>
+          <div class="detail-item__value">${appointment.patient_name}</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-item__label">Mobile</div>
+          <div class="detail-item__value">${appointment.patient_mobile}</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-item__label">Doctor</div>
+          <div class="detail-item__value">${appointment.doctor_name}</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-item__label">Department</div>
+          <div class="detail-item__value">${appointment.department_name}</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-item__label">Date</div>
+          <div class="detail-item__value">${apptDate}</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-item__label">Time</div>
+          <div class="detail-item__value">${appointment.appointment_time}</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-item__label">Status</div>
+          <div class="detail-item__value"><span class="badge ${cls}">${appointment.status}</span></div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-item__label">Specialization</div>
+          <div class="detail-item__value">${appointment.specialization || '—'}</div>
+        </div>
+      </div>
+      <hr class="section-divider"/>
+      <div class="detail-item">
+        <div class="detail-item__label">Notes</div>
+        <div class="detail-item__value" style="white-space:pre-wrap;">${appointment.notes || '—'}</div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:20px;">
+      <div style="margin-bottom:12px; font-weight:600; color:var(--navy);">Update Appointment Status</div>
+      <form method="POST" action="/appointments/${appointment.id}/status" style="display:flex; gap:10px; align-items:center;">
+        <select name="status" style="max-width:220px;">${statusOptions}</select>
+        <button type="submit" class="btn btn-teal">Update Status</button>
+      </form>
+    </div>
+  `;
+%>
+<%- include("../layouts/layout", { body }) %>

@@ -1,0 +1,28 @@
+<%
+  const isEdit = mode === 'edit';
+  const body = `
+    <div class="page-header">
+      <div>
+        <h2>${isEdit ? 'Edit Department' : 'Add Department'}</h2>
+        <div class="page-header__sub">${isEdit ? 'Update department information' : 'Create a new hospital department'}</div>
+      </div>
+    </div>
+    <div class="form-card">
+      <form method="POST" action="${isEdit ? `/departments/${department.id}` : '/departments'}">
+        <div class="form-row">
+          <label for="name">Department Name <span class="required">*</span></label>
+          <input id="name" name="name" type="text" value="${department?.name || ''}" placeholder="e.g. Cardiology" required />
+        </div>
+        <div class="form-row">
+          <label for="description">Description</label>
+          <textarea id="description" name="description" placeholder="Brief description of the department...">${department?.description || ''}</textarea>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">${isEdit ? 'Update Department' : 'Create Department'}</button>
+          <a href="/departments" class="btn btn-outline">Cancel</a>
+        </div>
+      </form>
+    </div>
+  `;
+%>
+<%- include("../layouts/layout", { body }) %>

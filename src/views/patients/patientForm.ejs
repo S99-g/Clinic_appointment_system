@@ -1,0 +1,56 @@
+<%
+  const isEdit = mode === 'edit';
+  const genderOptions = ['Male', 'Female', 'Other'].map(g =>
+    `<option value="${g}" ${patient?.gender === g ? 'selected' : ''}>${g}</option>`
+  ).join('');
+  const dobVal = patient?.dob ? new Date(patient.dob).toISOString().slice(0,10) : '';
+
+  const body = `
+    <div class="page-header">
+      <div>
+        <h2>${isEdit ? 'Edit Patient' : 'Register Patient'}</h2>
+        <div class="page-header__sub">${isEdit ? 'Update patient record' : 'Add a new patient to the system'}</div>
+      </div>
+    </div>
+    <div class="form-card">
+      <form method="POST" action="${isEdit ? `/patients/${patient.id}` : '/patients'}">
+        <div class="form-row-inline">
+          <div class="form-row" style="margin-bottom:0;">
+            <label for="full_name">Full Name <span class="required">*</span></label>
+            <input id="full_name" name="full_name" type="text" value="${patient?.full_name || ''}" placeholder="Patient full name" required />
+          </div>
+          <div class="form-row" style="margin-bottom:0;">
+            <label for="mobile">Mobile <span class="required">*</span></label>
+            <input id="mobile" name="mobile" type="text" value="${patient?.mobile || ''}" placeholder="10-digit number" required />
+          </div>
+        </div>
+        <div class="form-row-inline">
+          <div class="form-row" style="margin-bottom:0;">
+            <label for="gender">Gender</label>
+            <select id="gender" name="gender">
+              <option value="">— Select —</option>
+              ${genderOptions}
+            </select>
+          </div>
+          <div class="form-row" style="margin-bottom:0;">
+            <label for="dob">Date of Birth</label>
+            <input id="dob" name="dob" type="date" value="${dobVal}" />
+          </div>
+        </div>
+        <div class="form-row">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" value="${patient?.email || ''}" placeholder="patient@example.com" />
+        </div>
+        <div class="form-row">
+          <label for="address">Address</label>
+          <textarea id="address" name="address" placeholder="Full residential address">${patient?.address || ''}</textarea>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">${isEdit ? 'Update Patient' : 'Register Patient'}</button>
+          <a href="/patients" class="btn btn-outline">Cancel</a>
+        </div>
+      </form>
+    </div>
+  `;
+%>
+<%- include("../layouts/layout", { body }) %>

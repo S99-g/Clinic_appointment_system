@@ -1,0 +1,39 @@
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const flashSuccess = JSON.stringify(locals.flashSuccess || []) 
+    const flashError = JSON.stringify(locals.flashError || []) 
+
+    if (flashSuccess.length > 0) {
+      Swal.fire({
+        icon: 'success',
+        title: 'Success',
+        text: flashSuccess[0],
+        toast: true,
+        position: 'top-end',
+        showConfirmButton: false,
+        timer: 3000,
+        timerProgressBar: true,
+        customClass: {
+          popup: 'swal-toast'
+        },
+        didOpen: function (toast) {
+          toast.addEventListener('mouseenter', Swal.stopTimer);
+          toast.addEventListener('mouseleave', Swal.resumeTimer);
+        }
+      });
+    }
+
+    if (flashError.length > 0) {
+      Swal.fire({
+        icon: 'error',
+        title: 'Error',
+        text: flashError[0],
+        confirmButtonColor: '#0f2b5b',
+        confirmButtonText: 'Dismiss',
+        customClass: {
+          confirmButton: 'btn btn-primary'
+        }
+      });
+    }
+  });
+</script>

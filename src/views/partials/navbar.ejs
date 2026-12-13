@@ -1,0 +1,28 @@
+<nav class="navbar">
+  <div class="navbar__brand">
+    <div class="navbar__logo">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2zm1 14h-2v-5H9v-2h2V8h2v1h2v2h-2v5z"/>
+      </svg>
+    </div>
+    <div>
+      <div class="navbar__title">ClinicCare</div>
+      <div class="navbar__subtitle">Hospital Management System</div>
+    </div>
+  </div>
+
+  <% if (currentUser) { %>
+  <div class="navbar__right">
+    <div class="navbar__user">
+      <div class="navbar__avatar"><%= currentUser.fullName.charAt(0) %></div>
+      <div>
+        <div class="navbar__user-name"><%= currentUser.fullName %></div>
+        <div class="navbar__user-role"><%= currentUser.role %></div>
+      </div>
+    </div>
+    <form action="/logout" method="POST" style="margin:0;">
+      <button type="submit" class="btn-logout">Logout</button>
+    </form>
+  </div>
+  <% } %>
+</nav>

@@ -1,0 +1,52 @@
+<%
+  const rows = doctors.map(d => `
+    <tr>
+      <td><strong>${d.full_name}</strong></td>
+      <td>${d.email}</td>
+      <td>${d.mobile}</td>
+      <td>${d.department_name}</td>
+      <td>${d.specialization || '—'}</td>
+      <td>₹${Number(d.consultation_fee || 0).toLocaleString('en-IN', { minimumFractionDigits: 2 })}</td>
+      <td>
+        <form class="toggle-form" action="/doctors/${d.id}/toggle-status" method="POST">
+          <button type="submit" class="${d.is_active ? 'btn-toggle-on' : 'btn-toggle-off'}">${d.is_active ? 'Active' : 'Inactive'}</button>
+        </form>
+      </td>
+      <td>
+        <div class="td-actions">
+          <a href="/doctors/${d.id}/edit" class="btn btn-sm btn-outline">Edit</a>
+        </div>
+      </td>
+    </tr>
+  `).join('');
+
+  const body = `
+    <div class="page-header">
+      <div>
+        <h2>Doctors</h2>
+        <div class="page-header__sub">Manage registered physicians</div>
+      </div>
+      <a href="/doctors/new" class="btn btn-primary">+ Add Doctor</a>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Mobile</th>
+            <th>Department</th>
+            <th>Specialization</th>
+            <th>Fee</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${rows || '<tr><td colspan="8" class="table-empty">No doctors registered</td></tr>'}
+        </tbody>
+      </table>
+    </div>
+  `;
+%>
+<%- include("../layouts/layout", { body }) %>

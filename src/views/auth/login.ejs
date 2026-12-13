@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — ClinicCare</title>
+  <link rel="stylesheet" href="/css/main.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+  <div class="login-page">
+    <div class="login-box">
+      <div class="login-logo">
+        <div class="login-logo__icon">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2zm1 14h-2v-5H9v-2h2V8h2v1h2v2h-2v5z"/>
+          </svg>
+        </div>
+        <div class="login-logo__title">ClinicCare HMS</div>
+        <div class="login-logo__sub">Hospital Management System</div>
+      </div>
+
+      <%- include("../partials/flashMessages") %>
+
+      <div class="login-form">
+        <h3>Staff Sign In</h3>
+        <form action="/login" method="POST">
+          <div class="form-row">
+            <label for="identifier">Email / Mobile</label>
+            <input id="identifier" name="identifier" type="text" placeholder="Enter email or mobile" autocomplete="username" />
+          </div>
+          <div class="form-row">
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" placeholder="Enter password" autocomplete="current-password" />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%; margin-top:8px; justify-content:center; padding:11px;">
+            Sign In
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<%
+  const statusClass = {
+    SCHEDULED: 'badge-scheduled',
+    COMPLETED: 'badge-completed',
+    CANCELLED: 'badge-cancelled',
+    NO_SHOW:   'badge-no_show'
+  };
+
+  const rows = appointments.map(a => {
+    const apptDate = new Date(a.appointment_date).toLocaleDateString('en-IN');
+    const cls = statusClass[a.status] || '';
+    return `
+    <tr>
+      <td>${apptDate}</td>
+      <td>${a.appointment_time}</td>
+      <td><strong>${a.patient_name}</strong><br/><span style="font-size:.78rem;color:var(--muted)">${a.patient_mobile}</span></td>
+      <td>${a.doctor_name}</td>
+      <td>${a.department_name}</td>
+      <td><span class="badge ${cls}">${a.status}</span></td>
+      <td>
+        <div class="td-actions">
+          <a href="/appointments/${a.id}" class="btn btn-sm btn-outline">View</a>
+        </div>
+      </td>
+    </tr>`;
+  }).join('');
+
+  const statusOptions = ['SCHEDULED','COMPLETED','CANCELLED','NO_SHOW'].map(s =>
+    `<option value="${s}" ${filters.status === s ? 'selected' : ''}>${s}</option>`
+  ).join('');
+
+  const body = `
+    <div class="page-header">
+      <div>
+        <h2>Appointments</h2>
+        <div class="page-header__sub">All scheduled consultations</div>
+      </div>
+      <a href="/appointments/new" class="btn btn-primary">+ Book Appointment</a>
+    </div>
+
+    <form method="GET" action="/appointments" class="filters">
+      <div class="filter-field">
+        <label>Date</label>
+        <input type="date" name="date" value="${filters.date || ''}" />
+      </div>
+      <div class="filter-field">
+        <label>Status</label>
+        <select name="status">
+          <option value="">All Statuses</option>
+          ${statusOptions}
+        </select>
+      </div>
+      <div class="filter-field" style="justify-content:flex-end;">
+        <label>&nbsp;</label>
+        <div style="display:flex;gap:8px;">
+          <button type="submit" class="btn btn-teal">Filter</button>
+          <a href="/appointments" class="btn btn-outline">Clear</a>
+        </div>
+      </div>
+    </form>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Patient</th>
+            <th>Doctor</th>
+            <th>Department</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${rows || '<tr><td colspan="7" class="table-empty">No appointments found</td></tr>'}
+        </tbody>
+      </table>
+    </div>
+  `;
+%>
+<%- include("../layouts/layout", { body }) %>

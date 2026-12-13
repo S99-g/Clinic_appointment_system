@@ -1,0 +1,46 @@
+<%
+  const rows = services.map(s => `
+    <tr>
+      <td><strong>${s.name}</strong></td>
+      <td>${(s.description || '').length > 70 ? s.description.slice(0,70) + '...' : (s.description || '—')}</td>
+      <td>₹${Number(s.fee || 0).toLocaleString('en-IN', { minimumFractionDigits: 2 })}</td>
+      <td>
+        <form class="toggle-form" action="/services/${s.id}/toggle-status" method="POST">
+          <button type="submit" class="${s.is_active ? 'btn-toggle-on' : 'btn-toggle-off'}">${s.is_active ? 'Active' : 'Inactive'}</button>
+        </form>
+      </td>
+      <td>
+        <div class="td-actions">
+          <a href="/services/${s.id}/edit" class="btn btn-sm btn-outline">Edit</a>
+        </div>
+      </td>
+    </tr>
+  `).join('');
+
+  const body = `
+    <div class="page-header">
+      <div>
+        <h2>Services</h2>
+        <div class="page-header__sub">Clinic services and fee schedule</div>
+      </div>
+      <a href="/services/new" class="btn btn-primary">+ Add Service</a>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Service Name</th>
+            <th>Description</th>
+            <th>Fee</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${rows || '<tr><td colspan="5" class="table-empty">No services found</td></tr>'}
+        </tbody>
+      </table>
+    </div>
+  `;
+%>
+<%- include("../layouts/layout", { body }) %>

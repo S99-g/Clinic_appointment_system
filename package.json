@@ -1,0 +1,40 @@
+{
+  "name": "clinic_appointment_system",
+  "version": "1.0.0",
+  "description": "Role-based clinic management system built using:",
+  "main": "index.js",
+  "scripts": {
+  "dev": "nodemon src/app.js",
+  "start": "node src/app.js",
+  "test": "echo \"Error: no test specified\" && exit 1"
+},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/S99-g/Clinic_appointment_system.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/S99-g/Clinic_appointment_system/issues"
+  },
+  "homepage": "https://github.com/S99-g/Clinic_appointment_system#readme",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "connect-flash": "^0.1.1",
+    "connect-pg-simple": "^10.0.0",
+    "dotenv": "^17.4.2",
+    "ejs": "^5.0.2",
+    "express": "^5.2.1",
+    "express-session": "^1.19.0",
+    "express-validator": "^7.3.2",
+    "helmet": "^8.1.0",
+    "method-override": "^3.0.0",
+    "morgan": "^1.10.1",
+    "pg": "^8.20.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}

@@ -1,0 +1,44 @@
+<%
+  const rows = departments.map(d => `
+    <tr>
+      <td>${d.name}</td>
+      <td>${(d.description || '').length > 60 ? d.description.slice(0,60) + '...' : (d.description || '<span style="color:var(--muted)">—</span>')}</td>
+      <td>
+        <form class="toggle-form" action="/departments/${d.id}/toggle-status" method="POST">
+          <button type="submit" class="${d.is_active ? 'btn-toggle-on' : 'btn-toggle-off'}">${d.is_active ? 'Active' : 'Inactive'}</button>
+        </form>
+      </td>
+      <td>
+        <div class="td-actions">
+          <a href="/departments/${d.id}/edit" class="btn btn-sm btn-outline">Edit</a>
+        </div>
+      </td>
+    </tr>
+  `).join('');
+
+  const body = `
+    <div class="page-header">
+      <div>
+        <h2>Departments</h2>
+        <div class="page-header__sub">Manage hospital departments</div>
+      </div>
+      <a href="/departments/new" class="btn btn-primary">+ Add Department</a>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Description</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${rows || '<tr><td colspan="4" class="table-empty">No departments found</td></tr>'}
+        </tbody>
+      </table>
+    </div>
+  `;
+%>
+<%- include("../layouts/layout", { body }) %>

@@ -1,0 +1,55 @@
+<%
+  const patientOptions = patients.map(p =>
+    `<option value="${p.id}">${p.full_name} (${p.mobile})</option>`
+  ).join('');
+
+  const doctorOptions = doctors.map(d =>
+    `<option value="${d.id}">${d.full_name} — ${d.department_name}${d.specialization ? ' / ' + d.specialization : ''}</option>`
+  ).join('');
+
+  const body = `
+    <div class="page-header">
+      <div>
+        <h2>Book Appointment</h2>
+        <div class="page-header__sub">Schedule a new patient consultation</div>
+      </div>
+    </div>
+    <div class="form-card">
+      <form method="POST" action="/appointments">
+        <div class="form-row">
+          <label for="patient_id">Patient <span class="required">*</span></label>
+          <select id="patient_id" name="patient_id" required>
+            <option value="">— Select Patient —</option>
+            ${patientOptions}
+          </select>
+        </div>
+        <div class="form-row">
+          <label for="doctor_id">Doctor <span class="required">*</span></label>
+          <select id="doctor_id" name="doctor_id" required>
+            <option value="">— Select Doctor —</option>
+            ${doctorOptions}
+          </select>
+        </div>
+        <div class="form-row-inline">
+          <div class="form-row" style="margin-bottom:0;">
+            <label for="appointment_date">Date <span class="required">*</span></label>
+            <input id="appointment_date" name="appointment_date" type="date" required />
+          </div>
+          <div class="form-row" style="margin-bottom:0;">
+            <label for="appointment_time">Time <span class="required">*</span></label>
+            <input id="appointment_time" name="appointment_time" type="time" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <label for="notes">Notes</label>
+          <textarea id="notes" name="notes" placeholder="Chief complaints or additional notes..."></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Book Appointment</button>
+          <a href="/appointments" class="btn btn-outline">Cancel</a>
+        </div>
+      </form>
+    </div>
+  `;
+%>
+<%- include("../layouts/layout", { body }) %>

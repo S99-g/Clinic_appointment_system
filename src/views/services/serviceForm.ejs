@@ -1,0 +1,34 @@
+<%
+  const isEdit = mode === 'edit';
+  const body = `
+    <div class="page-header">
+      <div>
+        <h2>${isEdit ? 'Edit Service' : 'Add Service'}</h2>
+        <div class="page-header__sub">${isEdit ? 'Update service details' : 'Add a new clinic service'}</div>
+      </div>
+    </div>
+    <div class="form-card">
+      <form method="POST" action="${isEdit ? `/services/${service.id}` : '/services'}">
+        <div class="form-row-inline">
+          <div class="form-row" style="margin-bottom:0;">
+            <label for="name">Service Name <span class="required">*</span></label>
+            <input id="name" name="name" type="text" value="${service?.name || ''}" placeholder="e.g. Blood Test" required />
+          </div>
+          <div class="form-row" style="margin-bottom:0;">
+            <label for="fee">Fee (₹) <span class="required">*</span></label>
+            <input id="fee" name="fee" type="number" min="0" step="0.01" value="${service?.fee || ''}" placeholder="e.g. 250" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <label for="description">Description</label>
+          <textarea id="description" name="description" placeholder="Brief description of this service...">${service?.description || ''}</textarea>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">${isEdit ? 'Update Service' : 'Create Service'}</button>
+          <a href="/services" class="btn btn-outline">Cancel</a>
+        </div>
+      </form>
+    </div>
+  `;
+%>
+<%- include("../layouts/layout", { body }) %>

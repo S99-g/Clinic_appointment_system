@@ -1,0 +1,27 @@
+<%
+  const body = `
+    <div class="page-header">
+      <div>
+        <h2>Reception Dashboard</h2>
+        <div class="page-header__sub">Manage patients and appointments</div>
+      </div>
+      <a href="/appointments/new" class="btn btn-teal">+ Book Appointment</a>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-card__label">Today's Appointments</div>
+        <div class="stat-card__value">—</div>
+        <div class="stat-card__sub">Scheduled for today</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card__label">Total Patients</div>
+        <div class="stat-card__value">—</div>
+        <div class="stat-card__sub">Registered patients</div>
+      </div>
+    </div>
+    <div class="card">
+      <p style="color:var(--muted); font-size:.875rem;">Use the sidebar to register new patients or book appointments.</p>
+    </div>
+  `;
+%>
+<%- include("../layouts/layout", { body }) %>

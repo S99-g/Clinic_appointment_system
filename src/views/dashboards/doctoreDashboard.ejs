@@ -1,0 +1,27 @@
+<%
+  const body = `
+    <div class="page-header">
+      <div>
+        <h2>Doctor Dashboard</h2>
+        <div class="page-header__sub">View your appointments and patient details</div>
+      </div>
+      <a href="/appointments" class="btn btn-outline">View Appointments</a>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-card__label">Today's Appointments</div>
+        <div class="stat-card__value">—</div>
+        <div class="stat-card__sub">Patients scheduled today</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card__label">Pending</div>
+        <div class="stat-card__value">—</div>
+        <div class="stat-card__sub">Awaiting consultation</div>
+      </div>
+    </div>
+    <div class="card">
+      <p style="color:var(--muted); font-size:.875rem;">Navigate to Appointments in the sidebar to view your schedule and update statuses.</p>
+    </div>
+  `;
+%>
+<%- include("../layouts/layout", { body }) %>
